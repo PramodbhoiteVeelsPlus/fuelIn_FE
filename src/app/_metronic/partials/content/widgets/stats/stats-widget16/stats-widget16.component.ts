@@ -644,6 +644,7 @@ export class StatsWidget16Component {
     this.post.getManualNumberPOST(data)
       .subscribe(res => {
         if (res.data.length) {
+          console.log("1", res.data, data)
           alert('Manual number already exist')
           this.CreditRequestDataArray[i].manualNumber = '';
           this.requestTransporter.controls["manualCrNumber"].setValue('')
@@ -660,6 +661,7 @@ export class StatsWidget16Component {
     this.post.getManualNumberPOST(data)
       .subscribe(res => {
         if (res.data.length) {
+          console.log("2", res.data)
           alert('Manual number already exist')
           this.combineManualNumber = '';
         }

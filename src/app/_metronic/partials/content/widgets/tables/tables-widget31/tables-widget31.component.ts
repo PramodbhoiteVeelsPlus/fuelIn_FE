@@ -103,6 +103,7 @@ export class TablesWidget31Component {
   mappingAccExcelData: any = [];
   netOS: any;
   dealerCorporateId: any;
+  openningOS: any;
 
   constructor(
     private post: WidgetService,
@@ -331,7 +332,7 @@ export class TablesWidget31Component {
   
 downloadPDF() {
   if(this.acceesGroup == 2){
-  var cols = [["Mapped Date", "Pump Name", "Oil Company Name","Key Person Name", "Key Person Mobile", "Total Purchase","Total Payment","Total Discount","Net Outstanding"]];
+  var cols = [["Mapped Date", "Pump Name", "Oil Company Name","Key Person Name", "Key Person Mobile", "Openning O/S", "Total Purchase","Total Payment","Total Discount","Net Outstanding"]];
   var rows = [];
   for (var key in this.mappingAccData2) {
 
@@ -342,6 +343,14 @@ downloadPDF() {
     } else{ 
       this.netOutstanding = Number(this.mappingAccData2[key].netOS).toFixed(2)
     }
+    
+    if(this.mappingAccData2[key].openningOS < 0){
+      this.openningOS = Number(((Number(this.mappingAccData2[key].openningOS)) * (-1))).toFixed(2) + 'CR'
+      // this.netOutstanding = Number(this.netOutstanding1).toFixed(2) + 'CR'
+      console.log(this.openningOS)
+    } else{ 
+      this.openningOS = Number(this.mappingAccData2[key].openningOS).toFixed(2)
+    }
 
     var temp = [
       moment(this.mappingAccData2[key].mappingCreatedDate).format("DD-MM-YYYY"),
@@ -349,6 +358,7 @@ downloadPDF() {
       this.mappingAccData2[key].brandName,
       this.mappingAccData2[key].hostName,
       this.mappingAccData2[key].hostPhone,
+      this.openningOS,
       this.mappingAccData2[key].totalPurchaseAmt.toFixed(2),
       this.mappingAccData2[key].totalPaymentAmt.toFixed(2),
       this.netOutstanding
@@ -369,14 +379,15 @@ downloadPDF() {
    autoTable(doc, {
     columnStyles: {
       0: {cellWidth: 60},     // 
-      1: {cellWidth: 130},    // 
-      2: {cellWidth: 110},     //
+      1: {cellWidth: 100},    // 
+      2: {cellWidth: 100},     //
       3: {cellWidth: 80},     //
       4: {cellWidth: 70},     //
       5: {cellWidth: 70},     //
       6: {cellWidth: 60},     //
       7: {cellWidth: 70},     //
       8: {cellWidth: 80},     //
+      9: {cellWidth: 80},     //
 
     },
     
@@ -390,7 +401,7 @@ downloadPDF() {
 
 }else{
 
-  var cols = [["Mapped Date", "Customer Name", "Key Person Name", "Key Person Mobile", "Credit Limit","Total Purchase","Total Payment","Net Outstanding","Pending Days"]];
+  var cols = [["Mapped Date", "Customer Name", "Key Person Name", "Key Person Mobile", "Credit Limit", "Openning O/S", "Total Purchase","Total Payment","Net Outstanding","Pending Days"]];
   var rows = [];
   for (var key in this.mappingAccData2) {
 
@@ -401,12 +412,21 @@ downloadPDF() {
       this.netOutstanding = Number(this.mappingAccData2[key].netOS).toFixed(2)
     } 
     
+    if(this.mappingAccData2[key].openningOS < 0){
+      this.openningOS = Number(((Number(this.mappingAccData2[key].openningOS)) * (-1))).toFixed(2) + 'CR'
+      // this.netOutstanding = Number(this.netOutstanding1).toFixed(2) + 'CR'
+      console.log(this.openningOS)
+    } else{ 
+      this.openningOS = Number(this.mappingAccData2[key].openningOS).toFixed(2)
+    }
+
     var temp = [
       moment(this.mappingAccData2[key].mappingCreatedDate).format("DD-MM-YYYY"),
       this.mappingAccData2[key].companyName,
       this.mappingAccData2[key].hostName,
       this.mappingAccData2[key].hostPhone,
       this.mappingAccData2[key].maxCreditAmount,
+      this.openningOS,
       (Number(this.mappingAccData2[key].totalPurchaseAmt)).toFixed(2),
       (Number(this.mappingAccData2[key].totalPaymentAmt)).toFixed(2),
       this.netOutstanding,
@@ -429,14 +449,15 @@ downloadPDF() {
    autoTable(doc, {
     columnStyles: {
       0: {cellWidth: 60},     // 
-      1: {cellWidth: 130},    // 
-      2: {cellWidth: 110},     //
+      1: {cellWidth: 100},    // 
+      2: {cellWidth: 100},     //
       3: {cellWidth: 80},     //
       4: {cellWidth: 70},     //
       5: {cellWidth: 70},     //
       6: {cellWidth: 60},     //
       7: {cellWidth: 80},     //
       8: {cellWidth: 80},     //
+      9: {cellWidth: 80}, 
 
     },
     
@@ -456,7 +477,7 @@ downloadExcel(){
 
     this.allCreditAccByDealerListDetails.length = 0
   
-    this.mappingAccData2.map((res: { netOS: any; mappingCreatedDate: moment.MomentInput; companyName: any; brandName: any; hostName: any; hostPhone: any; totalPurchaseAmt: any; totalPaymentAmt: any; }) => {
+    this.mappingAccData2.map((res: { netOS: any; mappingCreatedDate: moment.MomentInput; companyName: any; brandName: any; hostName: any; hostPhone: any; totalPurchaseAmt: any; totalPaymentAmt: any; openningOS: any }) => {
 
       if(Number(res.netOS) < 0){
         this.netOutstanding1 = (Number(res.netOS) * (-1))  ;
@@ -466,12 +487,21 @@ downloadExcel(){
         this.netOutstanding = Number(this.netOutstanding1).toFixed(2)    
       }      
 
+      if((Number(res.openningOS)) < 0){
+        this.openningOS = Number(((Number(res.openningOS)) * (-1))).toFixed(2)+'CR'  ;
+          // this.openningOS = Number(this.openningOS).toFixed(2)+'CR'
+      }else{
+       this.openningOS = Number((Number(res.openningOS))).toFixed(2)  ; 
+          // this.openningOS = Number(this.openningOS).toFixed(2)    
+      } 
+
       var json = {
         MappedDate: moment(res.mappingCreatedDate).format("DD-MM-YYYY"),
         PumpName: res.companyName,
         OilCompanyName: res.brandName,
         KeyPersonName: res.hostName,
         KeyPersonMobile: res.hostPhone,
+        OpenningOutstanding: this.openningOS,
         TotalPurchase: Number(res.totalPurchaseAmt).toFixed(2),
         TotalPayment: Number(res.totalPaymentAmt).toFixed(2),
         NetOutstanding: this.netOutstanding,
@@ -488,13 +518,21 @@ downloadExcel(){
     else{
 
       this.mappingAccExcelData = [];
-      this.mappingAccData2.map((res: { netOS: any; mappingCreatedDate: moment.MomentInput; companyName: any; hostName: any; hostPhone: any; maxCreditAmount: any; totalPurchaseAmt: any; totalPaymentAmt: any; pendingDays: any; }) => {
+      this.mappingAccData2.map((res: { netOS: any; mappingCreatedDate: moment.MomentInput; companyName: any; hostName: any; hostPhone: any; maxCreditAmount: any; totalPurchaseAmt: any; totalPaymentAmt: any; pendingDays: any; openningOS: any }) => {
         if((Number(res.netOS)) < 0){
           this.netOutstanding1 = ((Number(res.netOS)) * (-1))  ;
           this.netOutstanding = Number(this.netOutstanding1).toFixed(2)+'CR'
         }else{
           this.netOutstanding1 = (Number(res.netOS))  ; 
           this.netOutstanding = Number(this.netOutstanding1).toFixed(2)    
+        }  
+
+        if((Number(res.openningOS)) < 0){
+          this.openningOS = Number(((Number(res.openningOS)) * (-1))).toFixed(2)+'CR'  ;
+          // this.openningOS = Number(this.openningOS).toFixed(2)+'CR'
+        }else{
+          this.openningOS = Number((Number(res.openningOS))).toFixed(2)  ; 
+          // this.openningOS = Number(this.openningOS).toFixed(2)    
         }  
   
         var json = {
@@ -503,6 +541,7 @@ downloadExcel(){
           KeyPersonName: res.hostName,
           KeyPersonMobile: res.hostPhone,
           CreditLimit: res.maxCreditAmount,
+          OpenningOutstanding: this.openningOS,
           TotalPurchase: Number(res.totalPurchaseAmt).toFixed(2),
           TotalPayment: Number(res.totalPaymentAmt).toFixed(2), 
           NetOutstanding: this.netOutstanding,
