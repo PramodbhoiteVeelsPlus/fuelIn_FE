@@ -113,6 +113,7 @@ export class MixedWidget12Component implements OnInit {
   address1: any;
   address2: any;
   customerId: any;
+  bankAccList: any = [];
 
   constructor(
     private post: MixedService,
@@ -162,7 +163,7 @@ export class MixedWidget12Component implements OnInit {
       this.customerId = managerData.customerId;
       this.searchDealerBycustomerId(this.customerId)
     }
-    // this.getBankDetailsByDealerId(this.fuelDealerId)
+    this.getBankDetailsByDealerId(this.fuelDealerId)
     // this.getManagerMobileByfuelDealerId(this.fuelDealerId)
     let day = moment(new Date()).format('DDMMYYHHmmss')
     this.sysGeneInvoiceNumber = ('VI' + day)
@@ -311,4 +312,20 @@ searchDealerBycustomerId(customerId: any) {
       }
     });
 }
+
+
+  getBankDetailsByDealerId(fuelDealerId: any) {
+    this.bankAccList.length = 0;
+    let data = {
+      dealerId: fuelDealerId
+    }
+    this.post.getBankDetailsByDealerIdPOST(data)
+      .subscribe(res => {
+        if (res.data.length) {
+          this.bankAccList = res.data1;
+          this.cd.detectChanges()
+        }
+      })
+  }
+  
 }

@@ -137,7 +137,7 @@
               </div>
             </div>
             <div class="row">
-              <div class="col-md-8 container text-left">
+              <div class="col-md-9 container text-left">
                 <h4>
                   {{billedToName}} <br></h4>
                 <h6> {{billedToAddressLine1}} {{billedToAddressLine2}} <br>
@@ -146,6 +146,18 @@
                 <h5 class="" style="font-size: 15px;">
                   ( {{startDate | date:'dd MMM yyyy'}} to {{endDate | date:'dd MMM yyyy'}} )
                 </h5>
+              </div>
+
+              
+              <div class="col-3">
+                  <h4>&nbsp;</h4>
+                  <h5> Phone : <span *ngIf = "billedToMobile != 'undefined' ">
+                      {{billedToMobile}}
+                      </span> 
+                  </h5>
+                  <h4 class="" style="font-size: 12px;">
+                      GST : {{billedToGstNo}}
+                  </h4>
               </div>
             </div>
             <hr>
@@ -274,7 +286,20 @@
                 <p> Please pay <span *ngIf="isDueDate == 'TRUE' "> before Due Date {{dueDate}} </span> <br>
               </div>
             </span>
-            <br> <br>
+            <br>
+            
+        <br>
+        <span *ngFor = "let data of bankAccList; let i = index">
+            <div class="container border border-success px-2 py-2" *ngIf = "data.uniqueStatus == 'TRUE' ">
+                <b style="font-size: 17px;"> Please make a payment to</b><br>
+                <p> <b>Beneficiary Name : </b> {{data.accountHolderName}} </p>
+                <p> <b>Bank Name : </b> {{data.bankName}} , {{data.branchName}}</p>
+                <p> <b>Account Number : </b> {{data.accountNumber}} </p>
+                <p> <b>IFSC Code : </b> {{data.ifsc}} </p>
+                <p> <b>UPI Id : </b> {{data.upiId}} </p>
+            </div>
+        </span> 
+         <br>
             <div class="row">
               <div class="col-md-12">
                 Certified that the particulars given above are true and correct. Terms and Conditions apply.
